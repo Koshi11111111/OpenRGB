@@ -63,8 +63,10 @@ RGBController_Areson::RGBController_Areson(AresonController* controller_ptr)
     Breathing.brightness_min            = ARESON_BRIGHTNESS_MIN;
     Breathing.brightness_max            = ARESON_BRIGHTNESS_MAX;
     Breathing.brightness                = ARESON_BRIGHTNESS_MAX;
+    /* AJAZZ: predkosc Breathing ma 5 poziomow (bajt 10 pakietu trybu 1..5,
+       przechwycone ze sterownika AJAZZ: 01 54, 02 53, 03 52, 04 51, 05 50) */
     Breathing.speed_min                 = ARESON_SPEED_MIN;
-    Breathing.speed_max                 = ARESON_SPEED_MAX;
+    Breathing.speed_max                 = 5;
     Breathing.speed                     = ARESON_SPEED_MIN;
     Breathing.colors.resize(1);
     modes.push_back(Breathing);
