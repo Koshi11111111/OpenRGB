@@ -39,6 +39,26 @@ enum
     ARESON_SPEED_MAX          = 10
 };
 
+/*---------------------------------------------------------*\
+| AJAZZ variant mode values                                 |
+|                                                           |
+| Some Areson devices sold under other brands (e.g. AJAZZ   |
+| AJ139 PRO, same VID/PID 25A7:FA7C as Redragon M914) use   |
+| a different feature report layout and ignore the packets  |
+| above. See AresonController.cpp for the captured format.  |
+| Only STATIC and BREATHING were verified on hardware, the  |
+| rest follow the AJAZZ UI order and may need adjustment.   |
+\*---------------------------------------------------------*/
+enum
+{
+    AJAZZ_STATIC_MODE_VALUE                = 0x01,
+    AJAZZ_BREATHING_MODE_VALUE             = 0x02,
+    AJAZZ_RAINBOW_WAVE_MODE_VALUE          = 0x03,
+    AJAZZ_SPECTRUM_CYCLE_MODE_VALUE        = 0x04,
+    AJAZZ_SINGLE_COLOR_WAVE_MODE_VALUE     = 0x05,
+    AJAZZ_COLORFUL_BREATHING_MODE_VALUE    = 0x06,
+};
+
 class AresonController
 {
 public:
@@ -58,4 +78,13 @@ private:
     std::string                 location;
     std::string                 name;
     unsigned char               GetSpeedValue(unsigned char speed, unsigned char mode_value);
+
+    /* AJAZZ variant support (same VID/PID, different packet layout) */
+    unsigned char               last_mode_value;
+    unsigned char               last_brightness_value;
+    RGBColor                    last_color;
+
+    void                        SendAJAZZPacket(unsigned char* packet);
+    void                        SendAJAZZBegin();
+    void                        SetModeAJAZZ(RGBColor color, unsigned char brightness, unsigned char mode_value);
 };
